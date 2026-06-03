@@ -1,0 +1,251 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para mi Pepocha</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px 0;
+      box-sizing: border-box;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .password-screen h2,
+    .input-display {
+      position: relative;
+      z-index: 10;
+    } 
+    .decorations-contain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .polaroid {
+      position:absolute
+      background: white;
+      padding: 10px 10px 20px 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      max-width: 140px;
+      text-align: center;
+    } 
+    .polaroid img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .polaroid p {
+      margin: 10px 0 0 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-size: 12px;
+      color: #555;
+    }
+    .top-left {
+      top: 10%;
+      left: 8%;
+     transform: rotate(-8deg);
+    }
+    .top-right {
+      top: 12%;
+      right: 8%;
+      transform: rotate(6deg);
+    }
+    .bottom-right {
+      bottom: 12%;
+      right: 10%;
+      transform: rotate(8deg);
+    }
+
+     @media (max-width: 768px) {
+     .polaroid {
+        max-width: 90px;
+      }
+     .polaroid img {
+        height: 70px;
+      }
+     .polaroid p {
+        font-size: 9px;
+        margin-top: 5px;
+      }
+      .top-left { left: 2%; top: 5%; }
+      .top-right { right: 2%; top: 5%; }
+      .bottom-left { left: 2%; bottom: 5%; }
+      .bottom-right { right: 2%; bottom: 5%; }
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <div class="decorations-container">
+    <div class="polaroid top-left">
+      <img src="foto1.jpg" alt="foto1">
+    </div>
+    <div class="polaroid top-right">
+        <img src="foto2.jpg" alt="foto2">
+    </div>
+    <div class="polaroid bottom-left">
+        <img src="foto3.jpg" alt="foto3">
+    </div>
+    <div class="polaroid bottom-right">
+        <img src="foto4.jpg" alt="foto4">
+    </div>
+  </div>
+
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3> 03 Junio 2026 </h3>
+    
+    <p>
+      Hola mi Kiarita, soy yo tu pepocho en este momento que escribo la carta debes estar 
+      odiándome y se que no tienes ganas de conversar conmigo por esa razón te escribo esta carta
+       con el corazón en las manos y escuchando nuestro playlist de amor que tenemos.
+    </p>
+    <p>
+      Quiero empezar disculpándome contigo y aceptando mi error, me comporte de muy mala
+      forma contigo y me equivoque al pensar que puedo cargar yo solo con los problemas que 
+      pueda tener y dejarte de lado, sabiendo que eres mi compañera de vida, novia, y futura 
+      esposa. Estoy muy arrepentido de mis actuar, con toda la sinceridad del mundo te pido mil 
+      disculpas por no pensar en ti y en como te hizo sentir alejarme de ti sin avisarte y mucho 
+      menos contarte lo que estoy pasando actualmente. Ahora me doy cuenta de lo estupido que
+      fui, ahora veo con mas claridad que somos un equipo como pareja que somos y que desde el 
+      dia 1 debi contarte todo.
+    </p>
+    <p>
+      Tambien quiero disculparme contigo, porque no he sido un buen novio estos últimos meses,
+      mi egoismo me llevo a hacer cosas que te hacían sentir mal y acepto la culpa. Talvez mis 
+      propias acciones te hagan pensar que no la amo, que ya no te amo lo suficiente o que ya no 
+      eres una persona especial para mi, pero la realidad es, que eres lo mas importante que yo 
+      tengo en mi vida. Eres la mujer que me salvo, me salvaste de lidiar con mis miedos, me 
+      salvaste de tener una vida sin chispa y emoción que me hiciera sentir vivo. Eres la razón y 
+      motivo de mi esfuerzo por la cual busco salir adelante. Eres mi primer pensamiento al
+      despertar y el ultimo al dormir. REALMENTE ERES TODO LO BONITO QUE EXISTE EN ESTE 
+      MUNDO MI PEPOCHA.
+    </p>
+    <p>
+    Eres y seras lo mejor que Dios pudo haberme permitido conocer sabes.. no me arrepiento de 
+    nada de lo que vivi contigo y me haría muy feliz cumplir todos mis metas y objetivos a tu lado.
+    Crecer juntos y tener una familia hermosa con nuestros hijos ( y nuestros guapetones Rocco y 
+    Sam). 
+    </p>
+    <p>
+      Quiero hacer las cosas bien de ahora en adelante contigo, hacerte muy feliz y dejar los
+      problemas y egoismo de lado. Prometo contarte todo lo que me pase en mi dia a dia y si me
+      siento mal correr hacia ti mi kiarita.
+      Prometo escucharte a ti también cuando te sientas mal y apoyarte en todo, sin excepción. Se 
+      que he dicho esto muchas veces mi amor y me siento un mal hombre al saber que es asi. Sin 
+      embargo quiero que esta vez sea diferente.
+      </p>
+    <p>
+      Por esa razón quiero darte una pequeña muestra de lo importante que tu eres para mi y lo 
+      muy valiosa que eres en mi vida. Quiero demostrarte que a pesar de las discusiones y peleas 
+      que tengamos nunca dejare de amarte y verte como la mujer de mi vida.
+      </p>
+      <p>
+        Con mucho amor tu Pepocho.
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '100922';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 6) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(6, '•');
+    if (input.length === 6) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
